@@ -18,14 +18,13 @@ th,td{padding:4px;border-bottom:1px solid var(--bd);text-align:center;font-weigh
 th{font-size:12px;opacity:.75}.amt{font-weight:700;font-size:15px;min-width:130px;padding:4px 6px;white-space:nowrap}.amt input{font-weight:700;padding:2px 4px;text-align:left}.amt input[readonly]{border:0;background:transparent;padding:2px 0;outline:none}.pos{color:#1f9d55}.neg{color:#d93636}tr.k1 td{background:rgba(255,226,102,.3)}tr.k3 td{background:rgba(176,132,232,.25)}.lv button,.ops button{padding:3px 6px;margin-left:2px}
 #out{display:none;margin-top:14px}#out img{max-width:100%;border:1px solid var(--bd);background:#fff}
 textarea{width:100%;height:70px;margin-top:6px;display:none}
-.cb{position:relative;display:inline-block}.cb select{position:absolute;right:0;top:0;width:28px;height:100%;opacity:0;padding:0;border:0;cursor:pointer}.cb i{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:10px;pointer-events:none;opacity:.6}.cb input{padding-right:26px}#scst{font-size:13px;line-height:1.5}
+.cb{position:relative;display:inline-block}.cb select{position:absolute;right:0;top:0;width:28px;height:100%;opacity:0;padding:0;border:0;cursor:pointer}.cb i{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:10px;pointer-events:none;opacity:.6}.cb input{padding-right:26px}
 </style><style id="hs"></style></head><body>
 <h1>食材係管理ボード</h1>
 <div class="bar"><label><input type="checkbox" id="g5"> おてボは自身のみ5%短縮</label></div>
 <div class="bar">並べ替え <button id="sa">食材量の目安% 昇順</button><button id="sd">食材量の目安% 降順</button><button id="so">初期の並びに戻す</button><button id="un">戻る</button><button id="re">やり直し</button></div>
 <div class="bar"><button id="cv">列の表示/非表示</button></div>
 <div class="bar" id="cvp" style="display:none"></div>
-<div class="bar scanbar"><span>スクショ読込(各行の📷)</span><label><input type="checkbox" id="sclk" checked> 鍵付き(未解放)のサブスキルも反映</label><span id="scst"></span></div><input type="file" id="scf" accept="image/*" hidden>
 <div class="wrap"><table id="tb"><thead><tr id="hd"></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="bar"><button class="main" id="mk">画像を作る</button><button id="cp">表をコピー(Excel用)</button><button id="ex">書き出し</button><button id="im">読み込み</button><button id="rs">リセット</button></div>
 <textarea id="io" placeholder="書き出し:コピーして保存 / 読み込み:貼り付けてもう一度「読み込み」"></textarea>
@@ -53,7 +52,7 @@ const CAND=[
 ["クワガノン","デンヂムシ","アゴジムシ","ボスゴドラ","コドラ","ココドラ","ドオー","ウパー(パルデア)"],
 ["パンプジン","バケッチャ","ミカルゲ"],
 ["フライゴン","ビブラーバ","ナックラー","ジジーロン"],["エルフーン"]];
-const DEX={エルフーン:547,フシギダネ:1,フシギソウ:2,フシギバナ:3,ヒトカゲ:4,リザード:5,リザードン:6,ゼニガメ:7,カメール:8,カメックス:9,ディグダ:50,ダグトリオ:51,マダツボミ:69,ウツドン:70,ウツボット:71,イシツブテ:74,ゴローン:75,ゴローニャ:76,ヤドン:79,ヤドラン:80,カモネギ:83,ゴース:92,ゴースト:93,ゲンガー:94,ラッキー:113,ガルーラ:115,バリヤード:122,カイロス:127,メタモン:132,ミニリュウ:147,ハクリュー:148,カイリュー:149,ウパー:194,"ウパー(パルデア)":194.5,ヌオー:195,ヤドキング:199,デリバード:225,ヨーギラス:246,サナギラス:247,バンギラス:248,ココドラ:304,コドラ:305,ボスゴドラ:306,クチート:303,ナックラー:328,ビブラーバ:329,フライゴン:330,アブソル:359,コリンク:403,ルクシオ:404,レントラー:405,マネネ:439,ピンプク:440,ミカルゲ:442,ユキカブリ:459,ユキノオー:460,グレッグル:453,ドクロッグ:454,ハピナス:242,タマゲタケ:590,モロバレル:591,バケッチャ:710,パンプジン:711,アゴジムシ:736,デンヂムシ:737,クワガノン:738,アブリー:742,アブリボン:743,ヌイコグマ:759,キテルグマ:760,キュワワー:764,ジジーロン:780,ウッウ:845,ニャオハ:906,ニャローテ:907,マスカーニャ:908,ホゲータ:909,アチゲータ:910,ラウドボーン:911,クワッス:912,ウェルカモ:913,ウェーニバル:914,アルクジラ:974,ハルクジラ:975,ドオー:980};
+const DEX={フシギダネ:1,フシギソウ:2,フシギバナ:3,ヒトカゲ:4,リザード:5,リザードン:6,ゼニガメ:7,カメール:8,カメックス:9,ディグダ:50,ダグトリオ:51,マダツボミ:69,ウツドン:70,ウツボット:71,イシツブテ:74,ゴローン:75,ゴローニャ:76,ヤドン:79,ヤドラン:80,カモネギ:83,ゴース:92,ゴースト:93,ゲンガー:94,ラッキー:113,ガルーラ:115,バリヤード:122,カイロス:127,メタモン:132,ミニリュウ:147,ハクリュー:148,カイリュー:149,ウパー:194,"ウパー(パルデア)":194.5,ヌオー:195,ヤドキング:199,エルフーン:547,デリバード:225,ヨーギラス:246,サナギラス:247,バンギラス:248,ココドラ:304,コドラ:305,ボスゴドラ:306,クチート:303,ナックラー:328,ビブラーバ:329,フライゴン:330,アブソル:359,コリンク:403,ルクシオ:404,レントラー:405,マネネ:439,ピンプク:440,ミカルゲ:442,ユキカブリ:459,ユキノオー:460,グレッグル:453,ドクロッグ:454,ハピナス:242,タマゲタケ:590,モロバレル:591,バケッチャ:710,パンプジン:711,アゴジムシ:736,デンヂムシ:737,クワガノン:738,アブリー:742,アブリボン:743,ヌイコグマ:759,キテルグマ:760,キュワワー:764,ジジーロン:780,ウッウ:845,ニャオハ:906,ニャローテ:907,マスカーニャ:908,ホゲータ:909,アチゲータ:910,ラウドボーン:911,クワッス:912,ウェルカモ:913,ウェーニバル:914,アルクジラ:974,ハルクジラ:975,ドオー:980};
 CAND.forEach(a=>a.sort((x,y)=>(DEX[x]||9999)-(DEX[y]||9999)));
 const PRE=new Set("ウェルカモ,クワッス,ディグダ,タマゲタケ,ウパー,ウパー(パルデア),ゴース,ゴースト,ゴローン,イシツブテ,デンヂムシ,アゴジムシ,アチゲータ,ホゲータ,ハクリュー,ミニリュウ,ビブラーバ,ナックラー,リザード,ヒトカゲ,コドラ,ココドラ,ヌイコグマ,グレッグル,アルクジラ,カメール,ゼニガメ,サナギラス,ヨーギラス,ニャローテ,ニャオハ,フシギソウ,フシギダネ,アブリー,ラッキー,ピンプク,ルクシオ,コリンク,ユキカブリ,ウツドン,マダツボミ,マネネ,バケッチャ,ヤドン".split(","));
 for(let k=0;k<CAND.length;k++)CAND[k]=CAND[k].filter(n=>!PRE.has(n));
@@ -81,7 +80,7 @@ const chk=(i,k,v)=>`<input data-i="${i}" data-k="${k}" type="checkbox"${v?" chec
 const HD=["食材","操作","得意苦手","食材量の目安","手入力","厳選進捗","育成","手持ちのポケモン","レベル","レベル入力用","食材配列","30または50運用","おてボ","食M","スピM","食S","スピS","性格食↑","性格スピ↑","性格食↓","性格スピ↓","備考"];
 $("hd").innerHTML=HD.map(h=>`<th>${h}</th>`).join("");
 function render(){$("g5").checked=!!S.o5;
- $("rows").innerHTML=S.rows.map((r,i)=>`<tr class="${kc(r)}"><td style="text-align:left">${ING[r.id][1]} ${ING[r.id][0]}</td><td class="ops"><button data-a="up" data-i="${i}">↑</button><button data-a="dn" data-i="${i}">↓</button><button data-a="rs" data-i="${i}">リセット</button><button class="scan" data-a="sc" data-i="${i}" title="ゲームのスクリーンショットから読み込み">📷</button></td><td>${sel(i,"sk",SK,r.sk)}</td><td class="amt ${ac(r)}" id="a${i}">AAA食M<input data-i="${i}" data-k="man" type="text"${r.me?"":" readonly"} value="${sg(pct(r))}" style="width:${wd(r,sg(pct(r)))}">%</td><td>${chk(i,"me",r.me)}</td><td>${sel(i,"pr",PR,r.pr)}</td><td>${sel(i,"gr",GR,r.gr)}</td><td><span class="cb">${inp(i,"poke",r.poke,0,130)}<select data-i="${i}" data-pk="1" title="候補"><option value="">候補</option>${CAND[r.id].map(n=>`<option>${n}</option>`).join("")}</select><i>▼</i></span></td><td>${inp(i,"lv",r.lv,"number",56)}</td><td class="lv">${[30,50,60,70].map(n=>`<button type="button" data-lv="${n}" data-i="${i}">${n}</button>`).join("")}</td><td>${sel(i,"seq",SEQ,r.seq)}</td><td>${chk(i,"blue",r.blue)}</td><td>${chk(i,"ote",r.ote)}</td><td>${chk(i,"sm",r.sm)}</td><td>${chk(i,"sp",r.sp)}</td><td>${chk(i,"ss",r.ss)}</td><td>${chk(i,"sps",r.sps)}</td><td>${chk(i,"nu",r.nu)}</td><td>${chk(i,"np",r.np)}</td><td>${chk(i,"nd",r.nd)}</td><td>${chk(i,"nq",r.nq)}</td><td>${inp(i,"memo",r.memo,0,90)}</td></tr>`).join("");
+ $("rows").innerHTML=S.rows.map((r,i)=>`<tr class="${kc(r)}"><td style="text-align:left">${ING[r.id][1]} ${ING[r.id][0]}</td><td class="ops"><button data-a="up" data-i="${i}">↑</button><button data-a="dn" data-i="${i}">↓</button><button data-a="rs" data-i="${i}">リセット</button></td><td>${sel(i,"sk",SK,r.sk)}</td><td class="amt ${ac(r)}" id="a${i}">AAA食M<input data-i="${i}" data-k="man" type="text"${r.me?"":" readonly"} value="${sg(pct(r))}" style="width:${wd(r,sg(pct(r)))}">%</td><td>${chk(i,"me",r.me)}</td><td>${sel(i,"pr",PR,r.pr)}</td><td>${sel(i,"gr",GR,r.gr)}</td><td><span class="cb">${inp(i,"poke",r.poke,0,130)}<select data-i="${i}" data-pk="1" title="候補"><option value="">候補</option>${CAND[r.id].map(n=>`<option>${n}</option>`).join("")}</select><i>▼</i></span></td><td>${inp(i,"lv",r.lv,"number",56)}</td><td class="lv">${[30,50,60,70].map(n=>`<button type="button" data-lv="${n}" data-i="${i}">${n}</button>`).join("")}</td><td>${sel(i,"seq",SEQ,r.seq)}</td><td>${chk(i,"blue",r.blue)}</td><td>${chk(i,"ote",r.ote)}</td><td>${chk(i,"sm",r.sm)}</td><td>${chk(i,"sp",r.sp)}</td><td>${chk(i,"ss",r.ss)}</td><td>${chk(i,"sps",r.sps)}</td><td>${chk(i,"nu",r.nu)}</td><td>${chk(i,"np",r.np)}</td><td>${chk(i,"nd",r.nd)}</td><td>${chk(i,"nq",r.nq)}</td><td>${inp(i,"memo",r.memo,0,90)}</td></tr>`).join("");
 }
 $("rows").addEventListener("input",e=>{const t=e.target,i=t.dataset.i;if(t.dataset.pk){if(!t.value)return;hist();S.rows[i].poke=t.value;save();render();return}
  if(i==null||!t.dataset.k)return;
@@ -94,7 +93,6 @@ $("rows").addEventListener("change",e=>{const t=e.target;if(t.dataset.k!=="man")
  save();t.value=sg(pct(r));refresh(i)});
 $("rows").addEventListener("click",e=>{const b=e.target.closest("button[data-lv]");if(!b)return;hist();S.rows[b.dataset.i].lv=+b.dataset.lv;b.closest("tr").querySelector('input[data-k="lv"]').value=b.dataset.lv;save()});
 $("rows").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;const i=+b.dataset.i,a=b.dataset.a,R=S.rows;
- if(a==="sc"){scanRow=i;$("scf").value="";$("scf").click();return}
  if(a==="rs"){if(!b.dataset.arm){b.dataset.arm=1;b.textContent="OK?";setTimeout(()=>{b.dataset.arm="";b.textContent="リセット"},3000);return}hist();R[i]=row({id:R[i].id})}
  else if(a==="up"&&i>0){hist();[R[i-1],R[i]]=[R[i],R[i-1]]}
  else if(a==="dn"&&i<R.length-1){hist();[R[i+1],R[i]]=[R[i],R[i+1]]}
@@ -161,99 +159,5 @@ $("cvp").addEventListener("change",e=>{const t=e.target;if(t.dataset.c==null)ret
 $("cvp").addEventListener("click",e=>{const id=e.target.id;if(id!=="cva"&&id!=="cvh")return;HIDE=id==="cvh"?HD.map((_,n)=>n):[];try{localStorage.setItem("shokuzai2-hide",JSON.stringify(HIDE))}catch(x){}applyHide();drawCv()});
 try{if(localStorage.getItem("shokuzai2-hv")!=="3"){const mp={16:17,17:19,18:18,19:20,20:16};HIDE=HIDE.map(n=>mp[n]!=null?mp[n]:n);localStorage.setItem("shokuzai2-hide",JSON.stringify(HIDE));localStorage.setItem("shokuzai2-hv","3")}}catch(e){}
 applyHide();drawCv();
-let scanRow=-1,scBusy=false,SM=null,SMOFF=false,TW=null;
-const OSC=1080;
-function ocrPrep(img,x0,y0,x1,y1,sc){x0=Math.max(0,Math.round(x0));y0=Math.max(0,Math.round(y0));x1=Math.min(img.w,Math.round(x1));y1=Math.min(img.h,Math.round(y1));
- const cw=x1-x0,ch=y1-y0;if(cw<4||ch<4)return null;const ow=Math.round(cw*sc),oh=Math.round(ch*sc),g=new Float32Array(ow*oh),s=img.d,W=img.w;
- for(let y=0;y<oh;y++){const fy=Math.min(ch-1,(y+.5)/sc-.5),y0i=Math.max(0,Math.floor(fy)),y1i=Math.min(ch-1,y0i+1),wy=fy-y0i;
-  for(let x=0;x<ow;x++){const fx=Math.min(cw-1,(x+.5)/sc-.5),x0i=Math.max(0,Math.floor(fx)),x1i=Math.min(cw-1,x0i+1),wx=fx-x0i;
-   const L=(xx,yy)=>{const i=((y0+yy)*W+x0+xx)*4;return .299*s[i]+.587*s[i+1]+.114*s[i+2]};
-   g[y*ow+x]=(L(x0i,y0i)*(1-wx)+L(x1i,y0i)*wx)*(1-wy)+(L(x0i,y1i)*(1-wx)+L(x1i,y1i)*wx)*wy}}
- const hist=new Uint32Array(256);for(let i=0;i<g.length;i++)hist[Math.max(0,Math.min(255,Math.round(g[i])))]++;
- const cut=g.length*.02;let a=0,lo=0,hi=255;for(let v=0;v<256;v++){a+=hist[v];if(a>cut){lo=v;break}}a=0;for(let v=255;v>=0;v--){a+=hist[v];if(a>cut){hi=v;break}}if(hi<=lo){lo=0;hi=255}
- const d=new Uint8ClampedArray(ow*oh*4);for(let i=0;i<g.length;i++){const v=Math.max(0,Math.min(255,(g[i]-lo)*255/(hi-lo)));d[i*4]=d[i*4+1]=d[i*4+2]=v;d[i*4+3]=255}
- return{w:ow,h:oh,d,sc,ox:x0,oy:y0}}
-function findBands(img){const{w,h,d}=img,rows=[],xe=Math.min(w-1,1000);
- for(let y=0;y<h;y++){let c=0;for(let x=120;x<=xe;x+=2){const i=(y*w+x)*4;if(Math.abs(d[i]-27)<28&&Math.abs(d[i+1]-215)<28&&Math.abs(d[i+2]-104)<28)c++}rows.push(c)}
- const out=[];let st=-1;for(let y=0;y<=h;y++){const on=y<h&&rows[y]>=150;if(on&&st<0)st=y;if(!on&&st>=0){if(y-st>=30)out.push({y0:st,y1:y});st=-1}}return out}
-function cntColor(img,x0,y0,x1,y1,rgb,tol){let c=0;x0=Math.max(0,x0|0);y0=Math.max(0,y0|0);x1=Math.min(img.w,x1|0);y1=Math.min(img.h,y1|0);
- for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=(y*img.w+x)*4;if(Math.abs(img.d[i]-rgb[0])<tol&&Math.abs(img.d[i+1]-rgb[1])<tol&&Math.abs(img.d[i+2]-rgb[2])<tol)c++}return c}
-function toFull(p,l){return{text:l.text,x0:p.ox+l.x0/p.sc,y0:p.oy+l.y0/p.sc,x1:p.ox+l.x1/p.sc,y1:p.oy+l.y1/p.sc}}
-async function ocrScan(img,ocr,onStep){
- const res={name:null,level:null,subskills:[],nature:[],notes:[]};
- const bands=findBands(img);
- if(bands.length<2){res.notes.push("ポケモン詳細画面(サブスキルと性格が見える画面)のスクリーンショットとして認識できませんでした");return res}
- const b1=bands[0],b2=bands[1];
- // level / name (narrow band first, then the whole top area)
- onStep&&onStep("レベルと名前");
- const lvRegions=[[200,Math.max(0,b1.y0-480),640,Math.max(40,b1.y0-180),3],[60,0,700,Math.max(60,b1.y0-30),2]];
- for(const[rx0,ry0,rx1,ry1,rs]of lvRegions){if(res.level!=null)break;
-  const p=ocrPrep(img,rx0,ry0,rx1,ry1,rs);if(!p)continue;const ls=(await ocr(p,"6")).map(l=>toFull(p,l));
-  for(const l of ls){const t=l.text.replace(/\s+/g,"");const m=t.match(/[LlＬ][vVｖ][\.．:：]?(\d{1,3})/);
-   if(m){const lv=+m[1];if(lv>=1&&lv<=100){res.level=lv;const rest=t.slice(m.index+m[0].length);
-    const k=rest.match(/^[ァ-ヶー]+/)||rest.match(/^[ぁ-ゟ々一-龯]+/)||rest.match(/^[A-Za-z0-9]+/);res.name=k?k[0]:null;break}}}}
- // sub skills
- onStep&&onStep("サブスキル");
- {const y0=b1.y1+330,y1=b2.y0-40;
-  for(const[hx0,hx1,px0]of[[60,540,60],[540,1030,550]]){const p=ocrPrep(img,hx0,y0,hx1,y1,2);if(!p)continue;
-   const ls=(await ocr(p,"6")).map(l=>toFull(p,l));
-   for(const l of ls){const t=l.text.replace(/\s+/g,"");let name=null;
-    const letter=(s)=>{const m=s.match(/[SsＳMmＭNn5$8]/);return m?(/[Mm　ＭNn]/.test(m[0])?"M":"S"):null};
-    if(/スピ/.test(t)&&/てつだ|ード/.test(t)){const L=letter(t.slice(t.search(/ード|ー[ドF]/)+2)||"");if(L)name="おてつだいスピード"+L}
-    else if(/食材?確|材確率/.test(t)){const i=t.search(/[アア][ッ]?プ|ップ|プ/);const L=letter(i>=0?t.slice(i+1):t.slice(-3));if(L)name="食材確率アップ"+L}
-    else if(/てつだい.{0,2}ボ|てつだいポ/.test(t)&&!/かけら/.test(t))name="おてつだいボーナス";
-    if(!name)continue;const cy=(l.y0+l.y1)/2,brown=cntColor(img,px0,cy-70,px0+200,cy-12,[148,109,79],35);
-    res.subskills.push({name,locked:brown>=120})}}}
- // nature
- onStep&&onStep("性格");
- {const p=ocrPrep(img,540,b2.y1+60,1060,b2.y1+270,2);
-  if(p){const ls=(await ocr(p,"6")).map(l=>toFull(p,l));
-   for(const l of ls){const t=l.text.replace(/\s+/g,"");let stat=null;
-    if(/食材|食村/.test(t))stat="食材おてつだい確率";else if(/スピ/.test(t))stat="おてつだいスピード";if(!stat)continue;
-    const ya=l.y0-12,yb=l.y1+12,o=cntColor(img,700,ya,1060,yb,[254,111,60],45),bl=cntColor(img,700,ya,1060,yb,[36,167,254],45);
-    if(o>=20||bl>=20)res.nature.push({stat,dir:o>=bl?"up":"down"})}}}
- return res}
-
-const SUBMAP={"おてつだいボーナス":"ote","食材確率アップM":"sm","食材確率アップS":"ss","おてつだいスピードM":"sp","おてつだいスピードS":"sps"};
-const SUBLAB={ote:"おてボ",sm:"食M",ss:"食S",sp:"スピM",sps:"スピS"},NATLAB={nu:"食↑",nd:"食↓",np:"スピ↑",nq:"スピ↓"};
-const SCMSG={not_granted:"Claudeの利用が許可されていません。",sampling_disabled:"この環境ではClaudeを利用できません。",rate_limited:"利用回数の上限に達しました。しばらくしてからやり直してください。",image_rejected:"この画像は読み込めません(JPEG・PNG・WebP・GIFの画像を選んでください)。",invalid_json:"読み取り結果を解釈できませんでした。もう一度試してください。",refused:"この画像は読み取れませんでした。",session_expired:"再度サインインしてください。",ocr_load:"文字認識の部品を読み込めませんでした。ネットワーク接続を確認してから、もう一度試してください。",ocr_notfound:"ポケモンの詳細画面(サブスキルと性格が見える画面)として読み取れませんでした。"};
-const SCPROMPT=`添付の画像は、ゲーム「ポケモンスリープ」のポケモン詳細画面のスクリーンショットです。次の4項目を読み取り、JSONだけで返してください。
-1. name: レベル表示(Lv. と数字)の右隣に表示されているポケモン名の文字列。ニックネームや♠▲◆などの記号も含め、画面に表示されているとおりに書く。
-2. level: 「Lv. 数字」の数字(整数)。
-3. subskills: 「メインスキル・サブスキル」欄にあるサブスキルの名前を、画面の名称そのままで全件。メインスキル(上の大きい枠に出ているもの。例: げんきチャージS)は含めない。各要素は {"name": 名称, "locked": 鍵アイコンが付いて薄く表示されている(未解放)ならtrue、解放済みならfalse}。
-4. nature: 「詳細ステータス」の「せいかく」の右側に並ぶ補正の一覧。各要素は {"stat": 項目名そのまま, "dir": ▲なら "up"、▼なら "down"}。
-読み取れない項目は、name と level は null、配列は [] にして、推測で補わないでください。
-返す形式: {"name":"...","level":41,"subskills":[{"name":"...","locked":false}],"nature":[{"stat":"...","dir":"up"}]}`;
-function scanApply(r,d,incl){const found={},nat={};
- (Array.isArray(d.subskills)?d.subskills:[]).forEach(x=>{if(!x||typeof x.name!=="string")return;const k=SUBMAP[x.name.replace(/\s/g,"")];if(!k)return;if(x.locked&&!incl)return;found[k]=true});
- (Array.isArray(d.nature)?d.nature:[]).forEach(x=>{if(!x||typeof x.stat!=="string")return;const t=x.stat.replace(/\s/g,""),g=t.includes("食材")?{up:"nu",down:"nd"}:t.includes("スピード")?{up:"np",down:"nq"}:null;if(g&&g[x.dir])nat[g[x.dir]]=true});
- const nm=typeof d.name==="string"&&d.name.trim()?d.name.trim():null,lv=Math.round(+d.level),lvOk=lv>=1&&lv<=100;
- if(nm)r.poke=nm;if(lvOk)r.lv=lv;
- Object.keys(SUBLAB).forEach(k=>r[k]=!!found[k]);Object.keys(NATLAB).forEach(k=>r[k]=!!nat[k]);
- return{nm,lv:lvOk?lv:null,subs:Object.keys(SUBLAB).filter(k=>found[k]).map(k=>SUBLAB[k]),nats:Object.keys(NATLAB).filter(k=>nat[k]).map(k=>NATLAB[k])}}
-(async()=>{try{const sm=await claude.use("sample");if(!sm)return;const lim=await sm.limits().catch(()=>null);if(!lim||!lim.images)return;SM=sm;document.body.classList.add("canscan")}catch(e){}})();
-function loadScript(src){return new Promise((ok,ng)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=()=>ng({code:"ocr_load"});document.head.appendChild(e)})}
-async function getOcr(say){if(TW)return TW;
- try{if(!window.Tesseract){say("文字認識の部品を読み込み中…");await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@7/dist/tesseract.min.js")}
-  say("日本語の言語データを読み込み中…(初回のみ・約2MB)");
-  TW=await Tesseract.createWorker("jpn",1,{langPath:"https://cdn.jsdelivr.net/npm/@tesseract.js-data/jpn@1.0.0/4.0.0_best_int",gzip:true})}catch(e){throw{code:"ocr_load"}}
- return TW}
-async function fileToImg(f){let bm;try{bm=await createImageBitmap(f)}catch(e){throw{code:"image_rejected"}}
- const w=OSC,h=Math.round(bm.height*OSC/bm.width),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";x.drawImage(bm,0,0,w,h);return{w,h,d:x.getImageData(0,0,w,h).data}}
-const ocrFn=wk=>async(p,psm)=>{await wk.setParameters({tessedit_pageseg_mode:psm});const c=document.createElement("canvas");c.width=p.w;c.height=p.h;c.getContext("2d").putImageData(new ImageData(p.d,p.w,p.h),0,0);
- const r=await wk.recognize(c,{},{blocks:true}),out=[];((r.data&&r.data.blocks)||[]).forEach(b=>b.paragraphs.forEach(pp=>pp.lines.forEach(l=>out.push({text:l.text,x0:l.bbox.x0,y0:l.bbox.y0,x1:l.bbox.x1,y1:l.bbox.y1}))));return out};
-$("scf").onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f||scBusy||scanRow<0||!S.rows[scanRow])return;
- const id=S.rows[scanRow].id,st=$("scst"),say=t=>{st.textContent=ING[id][0]+"の行: "+t};scBusy=true;
- try{let d=null,via="";
-  if(SM&&!SMOFF){try{say("画面を読み取り中…(数十秒かかることがあります)");d=await SM.json(SCPROMPT,{images:f,modelTier:"default"});via="claude"}
-   catch(err){if(["not_granted","sampling_disabled","images_unavailable","capability_disabled","capability_removed","not_declared"].includes(err&&err.code))SMOFF=true;else throw err}}
-  if(!d){say("ブラウザ内の文字認識で読み取ります…");const wk=await getOcr(say),img=await fileToImg(f);
-   d=await ocrScan(img,ocrFn(wk),t=>say(t+"を読み取り中…"));via="ocr";
-   if(!d.subskills.length&&!d.nature.length&&d.level==null)throw{code:"ocr_notfound"}}
-  const r=S.rows.find(x=>x.id===id);if(!r)throw{code:"gone"};
-  hist();const o=scanApply(r,d||{},$("sclk").checked);save();render();
-  st.textContent=ING[id][0]+"の行に反映しました: "+(o.nm||"(名前は読み取れず)")+" / Lv."+(o.lv==null?"(読み取れず)":o.lv)+" / サブスキル "+(o.subs.join("・")||"該当なし")+" / 性格 "+(o.nats.join("・")||"該当なし")+(via==="ocr"?"(端末内の文字認識で読み取りました。名前の記号などは読めないことがあります)":"")+"。違っていれば手で直すか、「戻る」で元に戻せます";
- }catch(err){st.textContent="読み込めませんでした: "+((err&&SCMSG[err.code])||"読み取れませんでした。もう一度試してください。")}
- finally{scBusy=false}};
 $("mk").onclick=make;render();bt();
 </script></body></html>
